@@ -2,17 +2,20 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../contexts/AuthContext'
 import { assignmentsService } from '../../services/assignments'
+import { collaborationsService } from '../../services/collaborations'
 import AssignmentCard from '../../components/AssignmentCard/AssignmentCard'
 import FilterBar from '../../components/FilterBar/FilterBar'
-import { Plus, FolderOpen, Clock, CheckCircle } from 'lucide-react'
+import { Plus, FolderOpen, Users } from 'lucide-react'
 import toast from 'react-hot-toast'
 import styles from './Dashboard.module.css'
 
 export default function Dashboard() {
   const { user } = useAuth()
   const [assignments, setAssignments] = useState([])
+  const [sharedAssignments, setSharedAssignments] = useState([])
   const [loading, setLoading] = useState(true)
   const [stats, setStats] = useState(null)
+  const [activeTab, setActiveTab] = useState('my')
   const [filters, setFilters] = useState({
     status: 'all',
     priority: 'all',
@@ -22,6 +25,7 @@ export default function Dashboard() {
   useEffect(() => {
     loadAssignments()
     loadStats()
+    loadSharedAssignments()
   }, [user])
 
   const loadAssignments = async () => {
@@ -34,6 +38,15 @@ export default function Dashboard() {
       toast.error('Failed to load assignments')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const loadSharedAssignments = async () => {
+    try {
+      const data = await collaborationsService.getSharedAssignments(user.id)
+      setSharedAssignments(data || [])
+    } catch (error) {
+      console.error('Failed to load shared assignments:', error)
     }
   }
 
@@ -69,6 +82,7 @@ export default function Dashboard() {
       await assignmentsService.update(assignment.id, { status: newStatus })
       toast.success(newStatus === 'completed' ? 'Assignment completed!' : 'Assignment reopened')
       loadAssignments()
+      loadSharedAssignments()
       loadStats()
     } catch (error) {
       console.error('Failed to update assignment:', error)
@@ -76,7 +90,9 @@ export default function Dashboard() {
     }
   }
 
-  const filteredAssignments = assignments.filter((assignment) => {
+  const currentAssignments = activeTab === 'my' ? assignments : sharedAssignments
+
+  const filteredAssignments = currentAssignments.filter((assignment) => {
     if (filters.status !== 'all' && assignment.status !== filters.status) {
       return false
     }
@@ -134,6 +150,30 @@ export default function Dashboard() {
         </div>
       )}
 
+      {/* Tabs for My / Shared assignments */}
+      <div className={styles.tabs}>
+        <button
+          className={`${styles.tab} ${activeTab === 'my' ? styles.tabActive : ''}`}
+          onClick={() => setActiveTab('my')}
+        >
+          <FolderOpen size={16} />
+          My Assignments
+          <span className={styles.tabCount}>{assignments.length}</span>
+        </button>
+        <button
+          className={`${styles.tab} ${activeTab === 'shared' ? styles.tabActive : ''}`}
+          onClick={() => setActiveTab('shared')}
+        >
+          <Users size={16} />
+          Shared With Me
+          {sharedAssignments.length > 0 && (
+            <span className={`${styles.tabCount} ${styles.tabCountHighlight}`}>
+              {sharedAssignments.length}
+            </span>
+          )}
+        </button>
+      </div>
+
       <FilterBar filters={filters} onFilterChange={setFilters} />
 
       {filteredAssignments.length === 0 ? (
@@ -141,9 +181,14 @@ export default function Dashboard() {
           <FolderOpen className={styles.emptyIcon} size={64} />
           <h2 className={styles.emptyTitle}>No assignments found</h2>
           <p className={styles.emptyText}>
-            {assignments.length === 0
-              ? "You haven't created any assignments yet. Click 'New Assignment' to get started."
-              : 'Try adjusting your filters or search terms.'}
+            {activeTab === 'my'
+              ? assignments.length === 0
+                ? "You haven't created any assignments yet. Click 'New Assignment' to get started."
+                : 'Try adjusting your filters or search terms.'
+              : sharedAssignments.length === 0
+                ? 'No one has shared assignments with you yet.'
+                : 'Try adjusting your filters or search terms.'
+            }
           </p>
         </div>
       ) : (
@@ -154,6 +199,7 @@ export default function Dashboard() {
               assignment={assignment}
               onDelete={handleDelete}
               onComplete={handleComplete}
+              isShared={activeTab === 'shared'}
             />
           ))}
         </div>
