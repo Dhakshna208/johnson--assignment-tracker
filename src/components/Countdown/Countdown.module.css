@@ -1,0 +1,26 @@
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.text {
+  color: var(--text-secondary);
+}
+
+.expired {
+  color: var(--danger);
+}
+
+.dueSoon {
+  color: var(--warning);
+}
+
+.onTrack {
+  color: var(--success);
+}
