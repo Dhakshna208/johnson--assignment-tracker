@@ -1,0 +1,34 @@
+On branch cto/implement-assignment-tracker
+Your branch is up to date with 'origin/cto/implement-assignment-tracker'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	deleted:    .env.example
+	modified:   package.json
+	modified:   src/App.jsx
+	modified:   src/components/AssignmentCard/AssignmentCard.jsx
+	modified:   src/components/AssignmentCard/AssignmentCard.module.css
+	modified:   src/components/FilterBar/FilterBar.module.css
+	modified:   src/components/Navbar/Navbar.jsx
+	modified:   src/components/Navbar/Navbar.module.css
+	modified:   src/components/PriorityBadge/PriorityBadge.module.css
+	modified:   src/components/StatusBadge/StatusBadge.module.css
+	modified:   src/components/SubtaskList/SubtaskList.module.css
+	modified:   src/index.css
+	modified:   src/pages/AssignmentForm/AssignmentForm.module.css
+	modified:   src/pages/Dashboard/Dashboard.jsx
+	modified:   src/pages/Dashboard/Dashboard.module.css
+	modified:   src/pages/Login/Login.module.css
+	modified:   src/pages/Register/Register.module.css
+	modified:   supabase/schema.sql
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	gitout.txt
+	src/components/InviteModal/
+	src/pages/Invitations/
+	src/services/collaborations.js
+	supabase/add_collaborators.sql
+
+no changes added to commit (use "git add" and/or "git commit -a")

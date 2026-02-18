@@ -2,28 +2,25 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.1875rem 0.5rem;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .notStarted {
-  background-color: rgba(107, 114, 128, 0.2);
-  color: var(--text-secondary);
-  border: 1px solid rgba(107, 114, 128, 0.3);
+  background-color: rgba(148, 148, 168, 0.1);
+  color: var(--text-muted);
 }
 
 .inProgress {
-  background-color: rgba(59, 130, 246, 0.2);
+  background-color: rgba(37, 99, 235, 0.08);
   color: var(--info);
-  border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .completed {
-  background-color: rgba(16, 185, 129, 0.2);
+  background-color: rgba(5, 150, 105, 0.08);
   color: var(--success);
-  border: 1px solid rgba(16, 185, 129, 0.3);
 }

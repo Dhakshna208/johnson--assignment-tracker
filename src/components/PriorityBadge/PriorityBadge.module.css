@@ -2,28 +2,25 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.25rem 0.75rem;
+  padding: 0.1875rem 0.5rem;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.625rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .high {
-  background-color: rgba(239, 68, 68, 0.2);
+  background-color: rgba(220, 38, 38, 0.08);
   color: var(--danger);
-  border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .medium {
-  background-color: rgba(245, 158, 11, 0.2);
+  background-color: rgba(217, 119, 6, 0.08);
   color: var(--warning);
-  border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
 .low {
-  background-color: rgba(16, 185, 129, 0.2);
+  background-color: rgba(5, 150, 105, 0.08);
   color: var(--success);
-  border: 1px solid rgba(16, 185, 129, 0.3);
 }
